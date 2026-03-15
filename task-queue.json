@@ -27,12 +27,14 @@
     {
       "task_id": "TASK-103",
       "task_name": "容器化构建工具",
-      "status": "pending",
+      "status": "done",
       "priority": 3,
       "phase": "Phase 1",
       "created_at": 1710520122000,
+      "completed_at": 1710520600000,
       "description": "创建 Dockerfile 和 docker-compose.yml",
-      "retry_count": 0
+      "retry_count": 0,
+      "result": "容器化配置完成"
     },
     {
       "task_id": "TASK-201",
