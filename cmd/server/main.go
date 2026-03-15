@@ -32,6 +32,7 @@ func main() {
 
 	// 初始化处理器
 	fileHandler := handlers.NewFileHandler(fileService)
+	markdownHandler := handlers.NewMarkdownHandler(uploadPath)
 
 	// API 路由组
 	api := r.Group("/api")
@@ -43,6 +44,9 @@ func main() {
 
 		// 文件路由
 		fileHandler.RegisterRoutes(api)
+
+		// Markdown 渲染路由
+		api.GET("/markdown/render", markdownHandler.Render)
 	}
 
 	// 健康检查端点 (公开)
