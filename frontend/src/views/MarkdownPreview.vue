@@ -24,16 +24,25 @@
 
     <!-- Markdown 内容 -->
     <div v-else class="markdown-content bg-white rounded-lg shadow p-6">
-      <div v-html="renderedContent"></div>
+      <div ref="contentRef" v-html="renderedContent"></div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { marked } from 'marked'
+import mermaid from 'mermaid'
 import { getMarkdownContent } from '@/api/markdown'
+
+// 初始化 mermaid
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'default',
+  securityLevel: 'loose',
+  flowchart: { useMaxWidth: true }
+})
 
 const route = useRoute()
 const router = useRouter()
@@ -41,6 +50,7 @@ const router = useRouter()
 const content = ref('')
 const loading = ref(false)
 const error = ref(null)
+const contentRef = ref(null)
 
 const filePath = computed(() => {
   return route.query.path || route.params.path || '/'
@@ -57,7 +67,6 @@ async function fetchMarkdown() {
   error.value = null
   
   try {
-    // 从路由参数获取文件路径
     const path = route.query.path || route.params.path
     if (!path) {
       error.value = '无效的文件路径'
@@ -67,6 +76,9 @@ async function fetchMarkdown() {
     const res = await getMarkdownContent(path)
     if (res.data.success) {
       content.value = res.data.content
+      // 等待 DOM 更新后渲染 mermaid
+      await nextTick()
+      renderMermaid()
     } else {
       error.value = res.data.error || '加载失败'
     }
@@ -75,6 +87,58 @@ async function fetchMarkdown() {
     error.value = err.response?.data?.error || '加载失败，请稍后重试'
   } finally {
     loading.value = false
+  }
+}
+
+// 渲染 Mermaid 图表
+async function renderMermaid() {
+  if (!contentRef.value) return
+  
+  // 查找所有 mermaid 代码块
+  const mermaidBlocks = contentRef.value.querySelectorAll('pre code.language-mermaid, pre:has(code.language-mermaid)')
+  
+  for (const block of mermaidBlocks) {
+    try {
+      // 获取 mermaid 代码
+      let mermaidCode = ''
+      if (block.classList.contains('language-mermaid')) {
+        mermaidCode = block.textContent
+      } else {
+        // 查找内部的 code 元素
+        const codeEl = block.querySelector('code')
+        if (codeEl) {
+          mermaidCode = codeEl.textContent
+        }
+      }
+      
+      if (!mermaidCode) continue
+      
+      // 生成唯一的 ID
+      const id = 'mermaid-' + Math.random().toString(36).substr(2, 9)
+      
+      // 创建容器
+      const container = document.createElement('div')
+      container.className = 'mermaid'
+      container.id = id
+      container.textContent = mermaidCode
+      
+      // 替换原始代码块
+      const pre = block.closest('pre')
+      if (pre) {
+        pre.replaceWith(container)
+      }
+    } catch (err) {
+      console.error('Mermaid 渲染失败:', err)
+    }
+  }
+  
+  // 渲染 mermaid 图表
+  try {
+    await mermaid.run({
+      querySelector: '.mermaid'
+    })
+  } catch (err) {
+    console.error('Mermaid run failed:', err)
   }
 }
 
@@ -198,5 +262,14 @@ onMounted(() => {
 .markdown-content :deep(img) {
   max-width: 100%;
   height: auto;
+}
+
+/* Mermaid 样式 */
+.markdown-content :deep(.mermaid) {
+  background: white;
+  padding: 1em;
+  margin: 1em 0;
+  display: flex;
+  justify-content: center;
 }
 </style>

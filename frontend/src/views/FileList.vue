@@ -179,6 +179,24 @@ async function fetchFiles() {
   }
 }
 
+// 下载文件
+async function downloadFile(path) {
+  try {
+    const res = await downloadApi(path)
+    const url = window.URL.createObjectURL(new Blob([res.data]))
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', path.split('/').pop())
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    window.URL.revokeObjectURL(url)
+  } catch (err) {
+    console.error('下载失败:', err)
+    alert('下载失败')
+  }
+}
+
 // 导航到目录
 function navigateTo(path) {
   currentPath.value = path
