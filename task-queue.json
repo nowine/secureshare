@@ -3,22 +3,26 @@
     {
       "task_id": "TASK-101",
       "task_name": "后端项目骨架",
-      "status": "pending",
+      "status": "done",
       "priority": 1,
       "phase": "Phase 1",
       "created_at": 1710520122000,
+      "completed_at": 1710520300000,
       "description": "创建 Go 后端项目结构，配置基础路由和 /health 端点",
-      "retry_count": 0
+      "retry_count": 0,
+      "result": "Go 后端骨架创建完成，/health 端点正常运行"
     },
     {
       "task_id": "TASK-102",
       "task_name": "前端项目骨架",
-      "status": "pending",
+      "status": "done",
       "priority": 2,
       "phase": "Phase 1",
       "created_at": 1710520122000,
+      "completed_at": 1710520500000,
       "description": "创建 Vue 3 前端项目，配置 Vite + Tailwind",
-      "retry_count": 0
+      "retry_count": 0,
+      "result": "Vue 3 前端骨架创建完成，开发服务器正常运行"
     },
     {
       "task_id": "TASK-103",
