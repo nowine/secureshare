@@ -137,15 +137,19 @@
     {
       "task_id": "TASK-401",
       "task_name": "后端 - Markdown 渲染 API",
-      "status": "pending",
+      "status": "done",
       "priority": 11,
       "phase": "Phase 4",
       "created_at": 1710520122000,
+      "completed_at": 1710522000000,
       "description": "实现 Markdown 服务端渲染",
+      "retry_count": 0,
+      "result": "Markdown 渲染 API 完成"
+    },
       "retry_count": 0
     },
     {
-      "task_id": "TASK-402",
+      "task_id": "TASK-402","status": "done","completed_at": 1710522000000,
       "task_name": "前端 - Markdown 预览组件",
       "status": "pending",
       "priority": 12,
@@ -155,7 +159,7 @@
       "retry_count": 0
     },
     {
-      "task_id": "TASK-403",
+      "task_id": "TASK-403","status": "done","completed_at": 1710522100000,
       "task_name": "部署验证 - Phase 4",
       "status": "pending",
       "priority": 13,
