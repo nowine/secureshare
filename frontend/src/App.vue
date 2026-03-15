@@ -6,9 +6,7 @@
       </div>
     </header>
     <main>
-      <div class="max-w-7xl mx-auto py-6 px-4">
-        <p class="text-lg text-gray-600">Hello SecureShare</p>
-      </div>
+      <router-view />
     </main>
   </div>
 </template>
