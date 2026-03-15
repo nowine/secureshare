@@ -37,6 +37,7 @@ func (h *FileHandler) RegisterRoutes(r *gin.RouterGroup) {
 	{
 		files.GET("/list", h.List)
 		files.GET("/download/*path", h.Download)
+		files.GET("/markdown/*path", h.Markdown)
 		files.POST("/upload", h.Upload)
 		files.DELETE("/delete/*path", h.DeleteFile)
 	}
@@ -189,6 +190,45 @@ func (h *FileHandler) DeleteFile(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"message": "文件删除成功",
+	})
+}
+
+// Markdown 获取 Markdown 文件内容
+// GET /api/files/markdown/*
+func (h *FileHandler) Markdown(c *gin.Context) {
+	path := c.Param("path")
+	if path == "" {
+		c.JSON(http.StatusBadRequest, ErrorResponse{Error: "文件路径不能为空"})
+		return
+	}
+
+	// 规范化路径
+	path = "/" + filepath.Clean(path)
+
+	// 获取文件完整路径
+	filePath, err := h.fileService.GetFilePath(path)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, ErrorResponse{Error: "无效的路径"})
+		return
+	}
+
+	// 检查文件是否存在
+	if !h.fileService.FileExists(path) {
+		c.JSON(http.StatusNotFound, ErrorResponse{Error: "文件不存在"})
+		return
+	}
+
+	// 读取文件内容
+	content, err := os.ReadFile(filePath)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, ErrorResponse{Error: "读取文件失败"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"success": true,
+		"content": string(content),
+		"path":    path,
 	})
 }
 

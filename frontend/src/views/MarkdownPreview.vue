@@ -1,0 +1,202 @@
+<template>
+  <div class="markdown-preview">
+    <!-- 头部工具栏 -->
+    <div class="toolbar flex items-center justify-between gap-2 mb-4 p-4 bg-white rounded-lg shadow">
+      <button 
+        @click="goBack" 
+        class="px-3 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded"
+      >
+        ← 返回
+      </button>
+      <span class="text-gray-600 text-sm truncate">{{ filePath }}</span>
+      <div class="w-16"></div>
+    </div>
+
+    <!-- 加载状态 -->
+    <div v-if="loading" class="p-8 text-center text-gray-500">
+      加载中...
+    </div>
+
+    <!-- 错误状态 -->
+    <div v-else-if="error" class="p-8 text-center text-red-500">
+      {{ error }}
+    </div>
+
+    <!-- Markdown 内容 -->
+    <div v-else class="markdown-content bg-white rounded-lg shadow p-6">
+      <div v-html="renderedContent"></div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { marked } from 'marked'
+import { getMarkdownContent } from '@/api/markdown'
+
+const route = useRoute()
+const router = useRouter()
+
+const content = ref('')
+const loading = ref(false)
+const error = ref(null)
+
+const filePath = computed(() => {
+  return route.query.path || route.params.path || '/'
+})
+
+const renderedContent = computed(() => {
+  if (!content.value) return ''
+  return marked(content.value)
+})
+
+// 获取 Markdown 内容
+async function fetchMarkdown() {
+  loading.value = true
+  error.value = null
+  
+  try {
+    // 从路由参数获取文件路径
+    const path = route.query.path || route.params.path
+    if (!path) {
+      error.value = '无效的文件路径'
+      return
+    }
+    
+    const res = await getMarkdownContent(path)
+    if (res.data.success) {
+      content.value = res.data.content
+    } else {
+      error.value = res.data.error || '加载失败'
+    }
+  } catch (err) {
+    console.error('获取 Markdown 失败:', err)
+    error.value = err.response?.data?.error || '加载失败，请稍后重试'
+  } finally {
+    loading.value = false
+  }
+}
+
+// 返回上一页
+function goBack() {
+  router.back()
+}
+
+onMounted(() => {
+  fetchMarkdown()
+})
+</script>
+
+<style scoped>
+.markdown-preview {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .markdown-preview {
+    padding: 1rem;
+  }
+}
+
+.markdown-content {
+  line-height: 1.6;
+}
+
+.markdown-content :deep(h1) {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 0.67em 0;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid #eee;
+}
+
+.markdown-content :deep(h2) {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin: 0.83em 0;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid #eee;
+}
+
+.markdown-content :deep(h3) {
+  font-size: 1.25em;
+  font-weight: bold;
+  margin: 1em 0;
+}
+
+.markdown-content :deep(p) {
+  margin: 1em 0;
+}
+
+.markdown-content :deep(ul),
+.markdown-content :deep(ol) {
+  margin: 1em 0;
+  padding-left: 2em;
+}
+
+.markdown-content :deep(li) {
+  margin: 0.25em 0;
+}
+
+.markdown-content :deep(code) {
+  background: #f5f5f5;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.markdown-content :deep(pre) {
+  background: #f5f5f5;
+  padding: 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.markdown-content :deep(pre code) {
+  background: none;
+  padding: 0;
+}
+
+.markdown-content :deep(blockquote) {
+  border-left: 4px solid #ddd;
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  color: #666;
+}
+
+.markdown-content :deep(table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+.markdown-content :deep(th),
+.markdown-content :deep(td) {
+  border: 1px solid #ddd;
+  padding: 0.5em 1em;
+  text-align: left;
+}
+
+.markdown-content :deep(th) {
+  background: #f5f5f5;
+}
+
+.markdown-content :deep(a) {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.markdown-content :deep(a:hover) {
+  text-decoration: underline;
+}
+
+.markdown-content :deep(img) {
+  max-width: 100%;
+  height: auto;
+}
+</style>

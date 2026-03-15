@@ -54,7 +54,7 @@
                   <span class="text-xl mr-2">{{ file.is_dir ? '📁' : getFileIcon(file.extension) }}</span>
                   <span 
                     class="text-blue-600 cursor-pointer hover:underline"
-                    @click="file.is_dir ? navigateTo(file.path) : downloadFile(file.path)"
+                    @click="handleFileClick(file)"
                   >
                     {{ file.name }}
                   </span>
@@ -98,7 +98,7 @@
               <span class="text-2xl mr-2 shrink-0">{{ file.is_dir ? '📁' : getFileIcon(file.extension) }}</span>
               <span 
                 class="text-blue-600 cursor-pointer hover:underline truncate"
-                @click="file.is_dir ? navigateTo(file.path) : downloadFile(file.path)"
+                @click="handleFileClick(file)"
               >
                 {{ file.name }}
               </span>
@@ -153,8 +153,11 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 // 从 API 导入
 import { listFiles, downloadFile as downloadApi, uploadFile, deleteFile as apiDeleteFile } from '@/api/files'
+
+const router = useRouter()
 
 const currentPath = ref('/')
 const files = ref([])
@@ -196,21 +199,18 @@ function refresh() {
   fetchFiles()
 }
 
-// 下载文件
-async function downloadFile(path) {
-  try {
-    const res = await downloadApi(path)
-    const url = window.URL.createObjectURL(new Blob([res.data]))
-    const link = document.createElement('a')
-    link.href = url
-    link.setAttribute('download', path.split('/').pop())
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    window.URL.revokeObjectURL(url)
-  } catch (err) {
-    console.error('下载失败:', err)
-    alert('下载失败')
+// 点击文件处理
+function handleFileClick(file) {
+  if (file.is_dir) {
+    navigateTo(file.path)
+  } else if (file.extension === '.md') {
+    // Markdown 文件跳转到预览页面
+    router.push({ 
+      path: '/markdown', 
+      query: { path: file.path } 
+    })
+  } else {
+    downloadFile(file.path)
   }
 }
 
