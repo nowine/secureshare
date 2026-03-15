@@ -1,0 +1,189 @@
+{
+  "tasks": [
+    {
+      "task_id": "TASK-101",
+      "task_name": "后端项目骨架",
+      "status": "pending",
+      "priority": 1,
+      "phase": "Phase 1",
+      "created_at": 1710520122000,
+      "description": "创建 Go 后端项目结构，配置基础路由和 /health 端点",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-102",
+      "task_name": "前端项目骨架",
+      "status": "pending",
+      "priority": 2,
+      "phase": "Phase 1",
+      "created_at": 1710520122000,
+      "description": "创建 Vue 3 前端项目，配置 Vite + Tailwind",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-103",
+      "task_name": "容器化构建工具",
+      "status": "pending",
+      "priority": 3,
+      "phase": "Phase 1",
+      "created_at": 1710520122000,
+      "description": "创建 Dockerfile 和 docker-compose.yml",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-201",
+      "task_name": "后端 - 文件列表 API",
+      "status": "pending",
+      "priority": 4,
+      "phase": "Phase 2",
+      "created_at": 1710520122000,
+      "description": "实现目录浏览 API",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-202",
+      "task_name": "后端 - 文件下载 API",
+      "status": "pending",
+      "priority": 5,
+      "phase": "Phase 2",
+      "created_at": 1710520122000,
+      "description": "实现文件下载 API",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-203",
+      "task_name": "前端 - 文件列表页面",
+      "status": "pending",
+      "priority": 6,
+      "phase": "Phase 2",
+      "created_at": 1710520122000,
+      "description": "实现文件列表展示界面",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-204",
+      "task_name": "部署验证 - Phase 2",
+      "status": "pending",
+      "priority": 7,
+      "phase": "Phase 2",
+      "created_at": 1710520122000,
+      "description": "部署 Phase 2 功能并用浏览器验证",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-301",
+      "task_name": "后端 - 文件上传 API",
+      "status": "pending",
+      "priority": 8,
+      "phase": "Phase 3",
+      "created_at": 1710520122000,
+      "description": "实现文件上传 API",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-302",
+      "task_name": "前端 - 文件上传组件",
+      "status": "pending",
+      "priority": 9,
+      "phase": "Phase 3",
+      "created_at": 1710520122000,
+      "description": "实现文件上传界面",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-303",
+      "task_name": "部署验证 - Phase 3",
+      "status": "pending",
+      "priority": 10,
+      "phase": "Phase 3",
+      "created_at": 1710520122000,
+      "description": "部署 Phase 3 功能并用浏览器验证",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-401",
+      "task_name": "后端 - Markdown 渲染 API",
+      "status": "pending",
+      "priority": 11,
+      "phase": "Phase 4",
+      "created_at": 1710520122000,
+      "description": "实现 Markdown 服务端渲染",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-402",
+      "task_name": "前端 - Markdown 预览组件",
+      "status": "pending",
+      "priority": 12,
+      "phase": "Phase 4",
+      "created_at": 1710520122000,
+      "description": "实现 Markdown 预览界面",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-403",
+      "task_name": "部署验证 - Phase 4",
+      "status": "pending",
+      "priority": 13,
+      "phase": "Phase 4",
+      "created_at": 1710520122000,
+      "description": "部署 Phase 4 功能并用浏览器验证",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-501",
+      "task_name": "后端 - 用户认证",
+      "status": "pending",
+      "priority": 14,
+      "phase": "Phase 5",
+      "created_at": 1710520122000,
+      "description": "实现认证服务 (JWT)",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-502",
+      "task_name": "后端 - 认证中间件",
+      "status": "pending",
+      "priority": 15,
+      "phase": "Phase 5",
+      "created_at": 1710520122000,
+      "description": "保护 API 路由",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-503",
+      "task_name": "前端 - 登录页面",
+      "status": "pending",
+      "priority": 16,
+      "phase": "Phase 5",
+      "created_at": 1710520122000,
+      "description": "实现登录界面",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-504",
+      "task_name": "前端 - 路由守卫",
+      "status": "pending",
+      "priority": 17,
+      "phase": "Phase 5",
+      "created_at": 1710520122000,
+      "description": "保护前端页面",
+      "retry_count": 0
+    },
+    {
+      "task_id": "TASK-505",
+      "task_name": "部署验证 - Phase 5 (最终)",
+      "status": "pending",
+      "priority": 18,
+      "phase": "Phase 5",
+      "created_at": 1710520122000,
+      "description": "部署完整功能并用浏览器验证",
+      "retry_count": 0
+    }
+  ],
+  "config": {
+    "max_concurrent": 1,
+    "max_retries": 3,
+    "timeout_seconds": 3600
+  }
+}
