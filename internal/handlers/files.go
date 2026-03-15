@@ -37,6 +37,7 @@ func (h *FileHandler) RegisterRoutes(r *gin.RouterGroup) {
 	{
 		files.GET("/list", h.List)
 		files.GET("/download/*path", h.Download)
+		files.HEAD("/download/*path", h.Download) // HEAD 请求支持
 		files.GET("/markdown/*path", h.Markdown)
 		files.POST("/upload", h.Upload)
 		files.DELETE("/delete/*path", h.DeleteFile)
@@ -87,7 +88,11 @@ func (h *FileHandler) Download(c *gin.Context) {
 	}
 
 	// 规范化路径
-	path = "/" + filepath.Clean(path)
+	cleanPath := filepath.Clean(path)
+	if !filepath.IsAbs(cleanPath) {
+		cleanPath = "/" + cleanPath
+	}
+	path = cleanPath
 
 	// 获取文件完整路径
 	filePath, err := h.fileService.GetFilePath(path)
@@ -166,7 +171,11 @@ func (h *FileHandler) DeleteFile(c *gin.Context) {
 	}
 
 	// 规范化路径
-	path = "/" + filepath.Clean(path)
+	cleanPath := filepath.Clean(path)
+	if !filepath.IsAbs(cleanPath) {
+		cleanPath = "/" + cleanPath
+	}
+	path = cleanPath
 
 	// 获取文件完整路径
 	filePath, err := h.fileService.GetFilePath(path)
@@ -203,7 +212,11 @@ func (h *FileHandler) Markdown(c *gin.Context) {
 	}
 
 	// 规范化路径
-	path = "/" + filepath.Clean(path)
+	cleanPath := filepath.Clean(path)
+	if !filepath.IsAbs(cleanPath) {
+		cleanPath = "/" + cleanPath
+	}
+	path = cleanPath
 
 	// 获取文件完整路径
 	filePath, err := h.fileService.GetFilePath(path)
