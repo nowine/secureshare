@@ -39,42 +39,50 @@
     {
       "task_id": "TASK-201",
       "task_name": "后端 - 文件列表 API",
-      "status": "pending",
+      "status": "done",
       "priority": 4,
       "phase": "Phase 2",
       "created_at": 1710520122000,
+      "completed_at": 1710520700000,
       "description": "实现目录浏览 API",
-      "retry_count": 0
+      "retry_count": 0,
+      "result": "文件列表 API 实现完成"
     },
     {
       "task_id": "TASK-202",
       "task_name": "后端 - 文件下载 API",
-      "status": "pending",
+      "status": "done",
       "priority": 5,
       "phase": "Phase 2",
       "created_at": 1710520122000,
+      "completed_at": 1710520700000,
       "description": "实现文件下载 API",
-      "retry_count": 0
+      "retry_count": 0,
+      "result": "文件下载 API 实现完成"
     },
     {
       "task_id": "TASK-203",
       "task_name": "前端 - 文件列表页面",
-      "status": "pending",
+      "status": "done",
       "priority": 6,
       "phase": "Phase 2",
       "created_at": 1710520122000,
+      "completed_at": 1710520800000,
       "description": "实现文件列表展示界面",
-      "retry_count": 0
+      "retry_count": 0,
+      "result": "前端文件列表页面完成"
     },
     {
       "task_id": "TASK-204",
       "task_name": "部署验证 - Phase 2",
-      "status": "pending",
+      "status": "done",
       "priority": 7,
       "phase": "Phase 2",
       "created_at": 1710520122000,
+      "completed_at": 1710520900000,
       "description": "部署 Phase 2 功能并用浏览器验证",
-      "retry_count": 0
+      "retry_count": 0,
+      "result": "Phase 2 部署验证通过：后端 API、前端页面、API 代理均正常工作"
     },
     {
       "task_id": "TASK-301",
