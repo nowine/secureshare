@@ -87,11 +87,27 @@
     {
       "task_id": "TASK-301",
       "task_name": "后端 - 文件上传 API",
-      "status": "pending",
+      "status": "done",
       "priority": 8,
       "phase": "Phase 3",
       "created_at": 1710520122000,
+      "completed_at": 1710521000000,
       "description": "实现文件上传 API",
+      "retry_count": 0,
+      "result": "后端文件上传 API 已实现并测试通过"
+    },
+    {
+      "task_id": "TASK-302",
+      "task_name": "前端 - 文件上传组件",
+      "status": "done",
+      "priority": 9,
+      "phase": "Phase 3",
+      "created_at": 1710520122000,
+      "completed_at": 1710521000000,
+      "description": "实现文件上传界面",
+      "retry_count": 0,
+      "result": "前端文件上传组件已实现"
+    },
       "retry_count": 0
     },
     {
@@ -107,11 +123,15 @@
     {
       "task_id": "TASK-303",
       "task_name": "部署验证 - Phase 3",
-      "status": "pending",
+      "status": "done",
       "priority": 10,
       "phase": "Phase 3",
       "created_at": 1710520122000,
+      "completed_at": 1710521100000,
       "description": "部署 Phase 3 功能并用浏览器验证",
+      "retry_count": 0,
+      "result": "Phase 3 浏览器测试通过：文件上传、列表、下载、删除功能正常"
+    },
       "retry_count": 0
     },
     {
