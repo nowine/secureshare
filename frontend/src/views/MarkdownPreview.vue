@@ -36,12 +36,12 @@ import { marked } from 'marked'
 import mermaid from 'mermaid'
 import { getMarkdownContent } from '@/api/markdown'
 
-// 初始化 mermaid
+// 配置 mermaid
 mermaid.initialize({
   startOnLoad: false,
   theme: 'default',
   securityLevel: 'loose',
-  flowchart: { useMaxWidth: true }
+  fontFamily: 'sans-serif'
 })
 
 const route = useRoute()
@@ -58,7 +58,7 @@ const filePath = computed(() => {
 
 const renderedContent = computed(() => {
   if (!content.value) return ''
-  return marked(content.value)
+  return marked.parse(content.value)
 })
 
 // 获取 Markdown 内容
@@ -78,7 +78,7 @@ async function fetchMarkdown() {
       content.value = res.data.content
       // 等待 DOM 更新后渲染 mermaid
       await nextTick()
-      renderMermaid()
+      setTimeout(renderMermaid, 100)
     } else {
       error.value = res.data.error || '加载失败'
     }
@@ -91,54 +91,42 @@ async function fetchMarkdown() {
 }
 
 // 渲染 Mermaid 图表
-async function renderMermaid() {
+function renderMermaid() {
   if (!contentRef.value) return
   
   // 查找所有 mermaid 代码块
-  const mermaidBlocks = contentRef.value.querySelectorAll('pre code.language-mermaid, pre:has(code.language-mermaid)')
+  const codeBlocks = contentRef.value.querySelectorAll('pre code')
   
-  for (const block of mermaidBlocks) {
-    try {
-      // 获取 mermaid 代码
-      let mermaidCode = ''
-      if (block.classList.contains('language-mermaid')) {
-        mermaidCode = block.textContent
-      } else {
-        // 查找内部的 code 元素
-        const codeEl = block.querySelector('code')
-        if (codeEl) {
-          mermaidCode = codeEl.textContent
-        }
-      }
-      
-      if (!mermaidCode) continue
-      
-      // 生成唯一的 ID
-      const id = 'mermaid-' + Math.random().toString(36).substr(2, 9)
-      
-      // 创建容器
-      const container = document.createElement('div')
-      container.className = 'mermaid'
-      container.id = id
-      container.textContent = mermaidCode
-      
-      // 替换原始代码块
-      const pre = block.closest('pre')
-      if (pre) {
-        pre.replaceWith(container)
-      }
-    } catch (err) {
-      console.error('Mermaid 渲染失败:', err)
+  codeBlocks.forEach((codeBlock, index) => {
+    // 检查是否是 mermaid 代码块
+    const classList = codeBlock.className || ''
+    if (!classList.includes('language-mermaid')) return
+    
+    // 获取 mermaid 代码
+    const mermaidCode = codeBlock.textContent.trim()
+    if (!mermaidCode) return
+    
+    // 生成唯一的 ID
+    const id = `mermaid-${index}-${Date.now()}`
+    
+    // 创建 div 容器
+    const div = document.createElement('div')
+    div.className = 'mermaid'
+    div.id = id
+    div.textContent = mermaidCode
+    
+    // 替换原始的 pre 元素
+    const pre = codeBlock.closest('pre')
+    if (pre) {
+      pre.replaceWith(div)
     }
-  }
+  })
   
-  // 渲染 mermaid 图表
+  // 渲染 mermaid
   try {
-    await mermaid.run({
-      querySelector: '.mermaid'
-    })
+    mermaid.run({ querySelector: '.mermaid' })
   } catch (err) {
-    console.error('Mermaid run failed:', err)
+    console.error('Mermaid 渲染错误:', err)
   }
 }
 
@@ -269,7 +257,7 @@ onMounted(() => {
   background: white;
   padding: 1em;
   margin: 1em 0;
-  display: flex;
-  justify-content: center;
+  text-align: center;
+  overflow-x: auto;
 }
 </style>
