@@ -1,8 +1,4 @@
-import axios from 'axios'
-
-const api = axios.create({
-  baseURL: '/api'
-})
+import api from './files'
 
 // 获取 Markdown 文件内容
 export function getMarkdownContent(path) {
