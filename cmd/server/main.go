@@ -26,7 +26,7 @@ func main() {
 	// 获取配置
 	uploadPath := os.Getenv("UPLOAD_PATH")
 	if uploadPath == "" {
-		uploadPath = "/data/uploads"
+		uploadPath = "/data/files"
 	}
 
 	dbPath := os.Getenv("DB_PATH")
