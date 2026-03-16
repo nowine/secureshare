@@ -33,16 +33,9 @@
 import { ref, computed, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { marked } from 'marked'
-import mermaid from 'mermaid'
 import { getMarkdownContent } from '@/api/markdown'
 
-// 配置 mermaid
-mermaid.initialize({
-  startOnLoad: false,
-  theme: 'default',
-  securityLevel: 'loose',
-  fontFamily: 'sans-serif'
-})
+let mermaid = null
 
 const route = useRoute()
 const router = useRouter()
@@ -78,7 +71,7 @@ async function fetchMarkdown() {
       content.value = res.data.content
       // 等待 DOM 更新后渲染 mermaid
       await nextTick()
-      setTimeout(renderMermaid, 100)
+      await renderMermaid()
     } else {
       error.value = res.data.error || '加载失败'
     }
@@ -91,7 +84,7 @@ async function fetchMarkdown() {
 }
 
 // 渲染 Mermaid 图表
-function renderMermaid() {
+async function renderMermaid() {
   if (!contentRef.value) return
   
   // 查找所有 mermaid 代码块
@@ -122,11 +115,30 @@ function renderMermaid() {
     }
   })
   
-  // 渲染 mermaid
-  try {
-    mermaid.run({ querySelector: '.mermaid' })
-  } catch (err) {
-    console.error('Mermaid 渲染错误:', err)
+  // 检查是否有 mermaid 代码块
+  const hasMermaid = content.value.includes('```mermaid')
+  
+  // 渲染 mermaid（动态加载）
+  if (hasMermaid) {
+    try {
+      const mermaidModule = await import('mermaid')
+      mermaid = mermaidModule.default
+      
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'default',
+        securityLevel: 'loose',
+        fontFamily: 'sans-serif',
+        // 只加载常用的图表类型，减少体积
+        flowchart: { useMaxWidth: true, htmlLabels: true },
+        sequence: { showSequenceNumbers: true },
+        gantt: { titleMargin: 25, barHeight: 20, barGap: 4, topPadding: 50, bottomPadding: 50 }
+      })
+      
+      await mermaid.run({ querySelector: '.mermaid' })
+    } catch (err) {
+      console.error('Mermaid 渲染错误:', err)
+    }
   }
 }
 
