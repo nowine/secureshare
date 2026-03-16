@@ -28,7 +28,7 @@ func (User) TableName() string {
 }
 
 func main() {
-	dbPath := flag.String("db", "/data/files/secureshare.db", "数据库路径")
+	dbPath := flag.String("db", "/data/db/secureshare.db", "数据库路径")
 	flag.Parse()
 
 	fmt.Println("========================================")

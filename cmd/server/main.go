@@ -31,7 +31,7 @@ func main() {
 
 	dbPath := os.Getenv("DB_PATH")
 	if dbPath == "" {
-		dbPath = "/data/uploads/secureshare.db"
+		dbPath = "/data/db/secureshare.db"
 	}
 
 	jwtSecret := os.Getenv("JWT_SECRET")
