@@ -69,16 +69,17 @@ async function fetchMarkdown() {
     const res = await getMarkdownContent(path)
     if (res.data.success) {
       content.value = res.data.content
-      // 等待 DOM 更新后渲染 mermaid
+      // 先设置 loading 为 false，让 v-else 块渲染出来
+      loading.value = false
       await nextTick()
       await renderMermaid()
     } else {
       error.value = res.data.error || '加载失败'
+      loading.value = false
     }
   } catch (err) {
     console.error('获取 Markdown 失败:', err)
     error.value = err.response?.data?.error || '加载失败，请稍后重试'
-  } finally {
     loading.value = false
   }
 }
@@ -87,58 +88,67 @@ async function fetchMarkdown() {
 async function renderMermaid() {
   if (!contentRef.value) return
   
+  // 检查是否有 mermaid 代码块
+  const hasMermaid = content.value.includes('```mermaid')
+  if (!hasMermaid) return
+  
   // 查找所有 mermaid 代码块
   const codeBlocks = contentRef.value.querySelectorAll('pre code')
   
-  codeBlocks.forEach((codeBlock, index) => {
+  // 先收集所有需要替换的元素，避免在遍历时修改 DOM
+  const replacements = []
+  
+  codeBlocks.forEach((codeBlock) => {
     // 检查是否是 mermaid 代码块
-    const classList = codeBlock.className || ''
-    if (!classList.includes('language-mermaid')) return
+    if (!codeBlock.classList.contains('language-mermaid')) return
     
     // 获取 mermaid 代码
     const mermaidCode = codeBlock.textContent.trim()
     if (!mermaidCode) return
     
-    // 生成唯一的 ID
-    const id = `mermaid-${index}-${Date.now()}`
-    
-    // 创建 div 容器
-    const div = document.createElement('div')
-    div.className = 'mermaid'
-    div.id = id
-    div.textContent = mermaidCode
-    
-    // 替换原始的 pre 元素
+    // 找到父级 pre 元素
     const pre = codeBlock.closest('pre')
     if (pre) {
-      pre.replaceWith(div)
+      replacements.push({ pre, mermaidCode })
     }
   })
   
-  // 检查是否有 mermaid 代码块
-  const hasMermaid = content.value.includes('```mermaid')
+  // 如果没有 mermaid 代码块，直接返回
+  if (replacements.length === 0) return
+  
+  // 替换所有 mermaid 代码块为 div
+  replacements.forEach((item, index) => {
+    const id = `mermaid-${index}-${Date.now()}`
+    const div = document.createElement('div')
+    div.className = 'mermaid'
+    div.id = id
+    div.textContent = item.mermaidCode
+    item.pre.replaceWith(div)
+  })
   
   // 渲染 mermaid（动态加载）
-  if (hasMermaid) {
-    try {
-      const mermaidModule = await import('mermaid')
-      mermaid = mermaidModule.default
-      
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: 'default',
-        securityLevel: 'loose',
-        fontFamily: 'sans-serif',
-        // 只加载常用的图表类型，减少体积
-        flowchart: { useMaxWidth: true, htmlLabels: true },
-        sequence: { showSequenceNumbers: true },
-        gantt: { titleMargin: 25, barHeight: 20, barGap: 4, topPadding: 50, bottomPadding: 50 }
-      })
-      
-      await mermaid.run({ querySelector: '.mermaid' })
-    } catch (err) {
-      console.error('Mermaid 渲染错误:', err)
-    }
+  try {
+    const mermaidModule = await import('mermaid')
+    mermaid = mermaidModule.default
+    
+    // 初始化 mermaid
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      fontFamily: 'sans-serif',
+      flowchart: { useMaxWidth: true, htmlLabels: true },
+      sequence: { showSequenceNumbers: true },
+      gantt: { titleMargin: 25, barHeight: 20, barGap: 4, topPadding: 50, bottomPadding: 50 }
+    })
+    
+    // 等待 DOM 更新后渲染
+    await nextTick()
+    
+    // 使用 querySelector 运行 mermaid
+    await mermaid.run({ querySelector: '.mermaid' })
+  } catch (err) {
+    console.error('Mermaid 渲染错误:', err)
   }
 }
 

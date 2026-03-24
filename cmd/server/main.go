@@ -70,6 +70,7 @@ func main() {
 		"/health",
 		"/api/ping",
 		"/api/auth/login",
+		"/api/auth/register",
 	}
 
 	// 使用中间件
